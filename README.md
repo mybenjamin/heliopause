@@ -3,6 +3,8 @@
 A scroll-driven parallax trip from the surface of the Sun to Voyager 1.
 Static site: no build step, no dependencies.
 
+**Live site:** https://mybenjamin.github.io/heliopause/
+
 ## Run it
 
 ```sh
