@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heliopause — scroll from the Sun to Voyager 1</title>
+  <meta name="description" content="A scroll-driven trip from the surface of the Sun to Voyager 1. Distances are real; the counter keeps time with sunlight.">
+  <meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preload" as="image" href="assets/sun.webp">
+</head>
+<body>
+  <a class="skip" href="#mercury">Skip the Sun</a>
+
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="nebula" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <a class="wordmark" href="#sun">Heliopause</a>
+    <p class="masthead__note">Sizes are not to scale. Distances are.</p>
+  </header>
+
+  <main>
+    <!-- The Sun -->
+    <section class="stop stop--sun" id="sun" data-au="0.00465" data-name="Sun">
+      <div class="sun-glow" aria-hidden="true"></div>
+      <img class="sun" src="assets/sun.webp" alt="The Sun, its surface boiling with plasma and arcing prominences" width="1024" height="1024">
+      <div class="hero">
+        <h1 class="hero__title">Leave<br>the Sun</h1>
+        <p class="hero__lead">You are standing on the surface of our star. Scroll to travel outward, past every planet, to the most distant thing people have ever built. The counter at the bottom tells you how far you are and how long the Sun’s light takes to catch up.</p>
+        <p class="hero__hint" aria-hidden="true">Scroll to launch</p>
+      </div>
+    </section>
+
+    <!-- Mercury -->
+    <section class="stop" id="mercury" data-au="0.387" data-name="Mercury" style="--tint:#9b948c; --size:30vmin">
+      <h2 class="stop__name" data-depth="-0.08">Mercury</h2>
+      <img class="body" data-depth="0.22" data-spin="6" src="assets/mercury.webp" alt="Mercury, grey and cratered, half in shadow" loading="lazy">
+      <div class="stop__copy">
+        <p class="stop__dist">0.39 AU from the Sun</p>
+        <p>The Sun fills three times more of Mercury’s sky than ours. Even so, its craters near the poles never see daylight and hold water ice.</p>
+        <dl class="facts">
+          <div><dt>One day</dt><dd>176 Earth days</dd></div>
+          <div><dt>One year</dt><dd>88 Earth days</dd></div>
+          <div><dt>Surface</dt><dd>430 °C to −180 °C</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Venus -->
+    <section class="stop stop--flip" id="venus" data-au="0.723" data-name="Venus" style="--tint:#d8b878; --size:42vmin">
+      <h2 class="stop__name" data-depth="-0.08">Venus</h2>
+      <img class="body" data-depth="0.25" data-spin="-4" src="assets/venus.webp" alt="Venus, wrapped in pale yellow cloud" loading="lazy">
+      <div class="stop__copy">
+        <p class="stop__dist">0.72 AU from the Sun</p>
+        <p>Closer to Earth in size than any other planet, and nothing like it underneath. A carbon dioxide blanket keeps the surface hot enough to melt lead, day and night.</p>
+        <dl class="facts">
+          <div><dt>One day</dt><dd>117 Earth days</dd></div>
+          <div><dt>One year</dt><dd>225 Earth days</dd></div>
+          <div><dt>Surface</dt><dd>465 °C</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Earth -->
+    <section class="stop stop--earth" id="earth" data-au="1" data-name="Earth" style="--tint:#6fa6d6; --size:46vmin">
+      <h2 class="stop__name" data-depth="-0.08">Earth</h2>
+      <div class="body body--earth" data-depth="0.25">
+        <img class="earth" src="assets/earth.webp" alt="Earth, blue oceans and white cloud, city lights on the night side" loading="lazy">
+        <div class="orbit orbit--a" aria-hidden="true"><img src="assets/satellite.webp" alt=""></div>
+        <div class="orbit orbit--b" aria-hidden="true"><img src="assets/station.webp" alt=""></div>
+        <div class="orbit orbit--c" aria-hidden="true"><img src="assets/satellite.webp" alt=""></div>
+      </div>
+      <img class="moon" data-depth="0.55" src="assets/moon.webp" alt="The Moon" loading="lazy">
+      <div class="stop__copy">
+        <p class="stop__dist">1 AU from the Sun, by definition</p>
+        <p>Sunlight left the Sun 8 minutes and 19 seconds before it reached your screen. Above us, more than ten thousand working satellites cross the sky, and one station has been continuously crewed since November 2000.</p>
+        <dl class="facts">
+          <div><dt>One day</dt><dd>24 hours</dd></div>
+          <div><dt>One year</dt><dd>365.25 days</dd></div>
+          <div><dt>Moon</dt><dd>384,400 km away</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Mars -->
+    <section class="stop stop--flip" id="mars" data-au="1.524" data-name="Mars" style="--tint:#d2683a; --size:36vmin">
+      <h2 class="stop__name" data-depth="-0.08">Mars</h2>
+      <img class="body" data-depth="0.25" data-spin="8" src="assets/mars.webp" alt="Mars, rust red with a white polar cap" loading="lazy">
+      <div class="stop__copy">
+        <p class="stop__dist">1.52 AU from the Sun</p>
+        <p>Its canyon, Valles Marineris, would stretch from New York to Los Angeles. A radio message from Earth takes between 3 and 22 minutes to arrive, so every rover drives itself.</p>
+        <dl class="facts">
+          <div><dt>One day</dt><dd>24 h 37 min</dd></div>
+          <div><dt>One year</dt><dd>687 Earth days</dd></div>
+          <div><dt>Gravity</dt><dd>38% of Earth’s</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Asteroid belt -->
+    <section class="stop stop--belt" id="belt" data-au="2.7" data-name="Asteroid belt" style="--tint:#8f8577">
+      <h2 class="stop__name stop__name--long" data-depth="-0.06">The belt</h2>
+      <div class="asteroids" aria-hidden="true"></div>
+      <div class="stop__copy">
+        <p class="stop__dist">2.2 to 3.3 AU from the Sun</p>
+        <p>Films show a crowded rock field. In reality, the average gap between asteroids here is around a million kilometres, and every one of them together weighs less than our Moon. Spacecraft cross it without steering.</p>
+        <dl class="facts">
+          <div><dt>Known asteroids</dt><dd>Over 1.3 million</dd></div>
+          <div><dt>Largest</dt><dd>Ceres, 940 km</dd></div>
+          <div><dt>Total mass</dt><dd>About 3% of the Moon</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Jupiter -->
+    <section class="stop" id="jupiter" data-au="5.203" data-name="Jupiter" style="--tint:#d39a5c; --size:78vmin">
+      <h2 class="stop__name" data-depth="-0.08">Jupiter</h2>
+      <img class="body" data-depth="0.3" data-spin="3" src="assets/jupiter.webp" alt="Jupiter, banded in cream and rust, with its great red storm" loading="lazy">
+      <div class="stop__copy">
+        <p class="stop__dist">5.2 AU from the Sun</p>
+        <p>Twice as massive as every other planet combined. The red storm has been raging for at least 190 years and is still wider than Earth.</p>
+        <dl class="facts">
+          <div><dt>One day</dt><dd>9 h 56 min</dd></div>
+          <div><dt>One year</dt><dd>11.9 Earth years</dd></div>
+          <div><dt>Moons</dt><dd>More than 90</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Saturn -->
+    <section class="stop stop--flip stop--saturn" id="saturn" data-au="9.537" data-name="Saturn" style="--tint:#e2c98f; --size:92vmin">
+      <h2 class="stop__name" data-depth="-0.08">Saturn</h2>
+      <img class="body" data-depth="0.3" src="assets/saturn.webp" alt="Saturn with its wide, tilted rings" loading="lazy">
+      <div class="stop__copy">
+        <p class="stop__dist">9.5 AU from the Sun</p>
+        <p>The rings span 280,000 kilometres yet are mostly about ten metres thick. Scaled to a sheet of paper, they would be thinner than the paper.</p>
+        <dl class="facts">
+          <div><dt>One day</dt><dd>10 h 33 min</dd></div>
+          <div><dt>One year</dt><dd>29.4 Earth years</dd></div>
+          <div><dt>Moons</dt><dd>More than 270</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Uranus -->
+    <section class="stop" id="uranus" data-au="19.19" data-name="Uranus" style="--tint:#8fd3d6; --size:54vmin">
+      <h2 class="stop__name" data-depth="-0.08">Uranus</h2>
+      <img class="body body--tilted" data-depth="0.28" src="assets/uranus.webp" alt="Uranus, a smooth pale cyan ice giant" loading="lazy">
+      <div class="stop__copy">
+        <p class="stop__dist">19.2 AU from the Sun</p>
+        <p>It rolls around the Sun on its side, tipped 98 degrees. Each pole gets 42 years of daylight, then 42 years of night.</p>
+        <dl class="facts">
+          <div><dt>One day</dt><dd>17 h 14 min</dd></div>
+          <div><dt>One year</dt><dd>84 Earth years</dd></div>
+          <div><dt>Visited</dt><dd>Once, in 1986</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Neptune -->
+    <section class="stop stop--flip" id="neptune" data-au="30.07" data-name="Neptune" style="--tint:#4f7fe0; --size:52vmin">
+      <h2 class="stop__name" data-depth="-0.08">Neptune</h2>
+      <img class="body" data-depth="0.28" data-spin="-3" src="assets/neptune.webp" alt="Neptune, deep blue with a dark storm and white clouds" loading="lazy">
+      <div class="stop__copy">
+        <p class="stop__dist">30.1 AU from the Sun</p>
+        <p>Found with mathematics before anyone saw it. Its winds are the fastest measured in the solar system, and since its discovery in 1846 it has gone around the Sun just once.</p>
+        <dl class="facts">
+          <div><dt>One day</dt><dd>16 h 6 min</dd></div>
+          <div><dt>One year</dt><dd>165 Earth years</dd></div>
+          <div><dt>Wind</dt><dd>2,100 km/h</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Kuiper belt -->
+    <section class="stop stop--kuiper" id="kuiper" data-au="42" data-name="Kuiper belt" style="--tint:#9aa7c7">
+      <h2 class="stop__name stop__name--long" data-depth="-0.06">Kuiper belt</h2>
+      <img class="comet" data-depth="0.9" src="assets/comet.webp" alt="A comet with a long blue ion tail and a curved dust tail" loading="lazy">
+      <div class="stop__copy">
+        <p class="stop__dist">30 to 50 AU from the Sun</p>
+        <p>A frozen ring of leftovers from the birth of the planets, Pluto among them. When one gets nudged inward and warms up, it grows a tail and we call it a comet.</p>
+        <dl class="facts">
+          <div><dt>Pluto</dt><dd>39.5 AU on average</dd></div>
+          <div><dt>Farthest flyby</dt><dd>Arrokoth, 44.6 AU</dd></div>
+          <div><dt>Sunlight</dt><dd>About 1/1,800 of ours</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Voyager 1 -->
+    <section class="stop stop--voyager" id="voyager" data-au="172" data-name="Voyager 1" style="--tint:#7fa8ff; --size:44vmin">
+      <h2 class="stop__name" data-depth="-0.07">Voyager 1</h2>
+      <img class="body" data-depth="0.2" src="assets/probe.webp" alt="Voyager 1, a probe with a large white dish antenna" loading="lazy">
+      <div class="stop__copy">
+        <p class="stop__dist">About 172 AU from the Sun, and leaving</p>
+        <p>Launched in 1977, it crossed out of the Sun’s bubble of wind in 2012 and is now in interstellar space. Around the end of 2026 it reaches one light-day from Earth: a radio command sent at breakfast arrives the next morning.</p>
+        <dl class="facts">
+          <div><dt>Speed</dt><dd>61,000 km/h</dd></div>
+          <div><dt>Power left</dt><dd>Under 220 watts</dd></div>
+          <div><dt>Signal strength</dt><dd>Less than a billionth of a billionth of a watt</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Look back -->
+    <section class="stop stop--end" id="end" data-au="172" data-name="Looking back">
+      <div class="dot-wrap">
+        <span class="pale-dot" aria-hidden="true"></span>
+        <p class="dot-label">Earth, from here</p>
+      </div>
+      <div class="end__copy">
+        <h2 class="end__title">Everything you just scrolled past fits inside a single light-day.</h2>
+        <p>The nearest other star is more than four light-years away. At Voyager’s speed, the trip would take about 75,000 years.</p>
+        <button class="home" type="button">Return to the Sun</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed instrument -->
+  <aside class="instrument" aria-label="Distance from the Sun">
+    <div class="readout">
+      <p class="readout__au"><span id="au">0.005</span> <abbr title="astronomical units">AU</abbr></p>
+      <p class="readout__sub"><span id="km">696,000 km</span> from the Sun’s centre</p>
+      <p class="readout__sub"><span id="light">2.3 seconds</span> for sunlight to reach you</p>
+    </div>
+    <nav class="track" aria-label="Jump to a stop">
+      <div class="track__line"></div>
+      <div class="track__probe" id="probe"></div>
+      <ol class="track__ticks" id="ticks"></ol>
+    </nav>
+  </aside>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
